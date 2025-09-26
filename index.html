@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART Goal Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SMART Goal Tracker</h1>
+            <p class="subtitle">Set, track, and achieve your goals with the SMART framework</p>
+        </header>
+        
+        <div class="smart-info">
+            <h3>What are SMART Goals?</h3>
+            <ul>
+                <li><strong>S</strong>pecific: Clear and well-defined</li>
+                <li><strong>M</strong>measurable: With concrete criteria for tracking progress</li>
+                <li><strong>A</strong>chievable: Realistic and attainable</li>
+                <li><strong>R</strong>elevant: Aligned with your broader objectives</li>
+                <li><strong>T</strong>ime-bound: With a clearly defined timeline</li>
+            </ul>
+        </div>
+        
+        <div class="app-container">
+            <!-- Progress Section -->
+            <div class="progress-section">
+                <div class="card">
+                    <h2>Your Progress</h2>
+                    <div class="stats">
+                        <div class="stat-card">
+                            <div class="stat-value" id="total-goals">0</div>
+                            <div class="stat-label">Total Goals</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="completed-goals">0</div>
+                            <div class="stat-label">Completed</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="in-progress-goals">0</div>
+                            <div class="stat-label">In Progress</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="behind-goals">0</div>
+                            <div class="stat-label">Behind Schedule</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Goals Section -->
+            <div class="goals-section">
+                <div class="card">
+                    <div class="tabs">
+                        <div class="tab active" data-tab="all">All Goals</div>
+                        <div class="tab" data-tab="active">Active</div>
+                        <div class="tab" data-tab="completed">Completed</div>
+                    </div>
+                    
+                    <div class="tab-content active" id="all-goals">
+                        <h2>Your SMART Goals</h2>
+                        <div id="goals-container">
+                            <!-- Goals will be dynamically added here -->
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="active-goals">
+                        <h2>Active Goals</h2>
+                        <div id="active-goals-container">
+                            <!-- Active goals will be dynamically added here -->
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="completed-goals">
+                        <h2>Completed Goals</h2>
+                        <div id="completed-goals-container">
+                            <!-- Completed goals will be dynamically added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Form Section -->
+            <div class="form-section">
+                <div class="card">
+                    <h2>Add New Goal</h2>
+                    <form id="goal-form">
+                        <div class="form-group">
+                            <label for="goal-title">Goal Title</label>
+                            <input type="text" id="goal-title" placeholder="What do you want to achieve?" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="goal-description">Description</label>
+                            <textarea id="goal-description" placeholder="Describe your goal in detail..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="goal-category">Category</label>
+                            <select id="goal-category">
+                                <option value="personal">Personal</option>
+                                <option value="professional">Professional</option>
+                                <option value="health">Health & Fitness</option>
+                                <option value="education">Education</option>
+                                <option value="financial">Financial</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="goal-due-date">Due Date</label>
+                            <input type="date" id="goal-due-date" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="goal-target">Target Value (Measurable)</label>
+                            <input type="text" id="goal-target" placeholder="e.g., 10kg, $5000, 30 days" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="goal-current">Current Progress</label>
+                            <input type="number" id="goal-current" placeholder="Current value" min="0" value="0">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="goal-unit">Unit of Measurement</label>
+                            <input type="text" id="goal-unit" placeholder="e.g., kg, dollars, days" required>
+                        </div>
+                        
+                        <button type="submit">Add Goal</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Progress Modal -->
+    <div class="modal" id="progress-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Update Progress</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div id="modal-body">
+                <div class="form-group">
+                    <label for="progress-value">Current Progress</label>
+                    <input type="number" id="progress-value" min="0" value="0">
+                    <span id="progress-max"></span>
+                </div>
+                <div class="modal-actions">
+                    <button class="secondary" id="cancel-progress">Cancel</button>
+                    <button id="save-progress">Save Progress</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal confirmation-modal" id="delete-modal">
+        <div class="modal-content">
+            <div class="confirmation-icon">🗑️</div>
+            <h3 class="modal-title">Delete Goal</h3>
+            <p class="confirmation-text" id="delete-message">Are you sure you want to delete this goal?</p>
+            <div class="modal-actions">
+                <button class="secondary" id="cancel-delete">Cancel</button>
+                <button class="danger" id="confirm-delete">Delete</button>
+            </div>
+        </div>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>
